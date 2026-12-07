@@ -14,6 +14,7 @@
 - [ ] Missing MP3 files are visibly reported; category playback does not silently use SpeechSynthesis.
 - [ ] MP3 load errors are visible and do not silently switch to device speech.
 - [x] User listened to the initial Bible MP3s and reported that the eSpeak voice sounds machine-like. Replace it with a more natural voice before release.
+- [x] User selected the Normal natural-voice recording. The short sentence MP3 is mapped to sentence playback, and the full reading MP3 is mapped to the lesson-level `trackAudio`.
 
 ## iPhone Safari — physical-device checks
 
