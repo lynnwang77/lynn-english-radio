@@ -13,6 +13,7 @@
     previous: $("audio2Previous"), pause: $("audio2Pause"),
     next: $("audio2Next"), stop: $("audio2Stop"), now: $("audio2NowPlaying")
   };
+  if (Object.values(ui).some(element => !element) || !$("stopBtn") || !$("rate") || !$("content")) return;
   const IMPORTED_KEY = "lynn.v2.importedTracks";
   const STATUS_KEY = "lynn.v2.trackStatus";
   const TRACK_AUDIO = window.LYNN_TRACK_AUDIO || {};
@@ -26,11 +27,16 @@
     try { const value = localStorage.getItem(key); return value === null ? fallback : JSON.parse(value); }
     catch (_) { return fallback; }
   }
+  function readRaw(key, fallback) {
+    try { return localStorage.getItem(key) || fallback; }
+    catch (_) { return fallback; }
+  }
+
   function selectedChannel() {
     const selected = document.querySelector('[data-channel].active');
     const candidate = selected && selected.dataset && selected.dataset.channel;
     if (["life", "work", "bible"].includes(candidate)) return candidate;
-    const saved = localStorage.getItem("lynn.area") || localStorage.getItem("channel") || "life";
+    const saved = readRaw("lynn.area", readRaw("channel", "life"));
     return ["life", "work", "bible"].includes(saved) ? saved : "life";
   }
   function allTracks() {
