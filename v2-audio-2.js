@@ -104,10 +104,11 @@
     const session = navigator.mediaSession;
     if (session) try { session.playbackState = active ? (player.paused ? "paused" : "playing") : "none"; } catch (_) {}
     ui.pause.textContent = player.paused ? "▶ Resume" : "Ⅱ Pause";
-    ui.pause.disabled = !active;
-    ui.previous.disabled = !active || queue.length < 2;
-    ui.next.disabled = !active || queue.length < 2;
-    ui.stop.disabled = !active;
+    const hasQueue = queue.length > 0 && index >= 0;
+    ui.pause.disabled = !hasQueue;
+    ui.previous.disabled = !hasQueue || queue.length < 2;
+    ui.next.disabled = !hasQueue || queue.length < 2;
+    ui.stop.disabled = !hasQueue;
   }
   function setNow(text, visible = true) { ui.now.textContent = text; ui.now.hidden = !visible; }
   function releasePlayback() {
@@ -124,7 +125,8 @@
     if (nextIndex < 0 || nextIndex >= queue.length) {
       if (loop) nextIndex = (nextIndex + queue.length) % queue.length;
       else {
-        player.pause(); releasePlayback(); setNow(titleCase(channel) + " category playlist finished."); return;
+        player.pause(); queue = []; index = -1; loop = false; queueWarning = "";
+        releasePlayback(); setNow(titleCase(channel) + " category playlist finished."); return;
       }
     }
     index = nextIndex;
