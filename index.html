@@ -50,6 +50,18 @@
   </select>
   <button id="zhbtn" type="button">中文 On</button>
  </div>
+ <section class="card audio2-panel" aria-label="Category radio player">
+  <div class="cardhead"><strong>Category Radio</strong><span class="muted">Play the current Life, Work or Bible library</span></div>
+  <div class="controls">
+   <button id="audio2PlayCategory" type="button">▶ Play Category</button>
+   <button id="audio2LoopCategory" type="button">↻ Loop Category</button>
+   <button id="audio2Previous" type="button" disabled>Previous</button>
+   <button id="audio2Pause" type="button" disabled>Ⅱ Pause</button>
+   <button id="audio2Next" type="button" disabled>Next</button>
+   <button id="audio2Stop" type="button" disabled>■ Stop</button>
+  </div>
+  <div class="status" id="audio2NowPlaying" role="status" aria-live="polite" hidden></div>
+ </section>
  <div class="status" id="status" role="status" aria-live="polite">Loading your lessons…</div>
  <details class="reading" id="syncPanel">
   <summary id="syncLabel">私人同步 · Private sync</summary>
@@ -87,6 +99,7 @@
   <a href="index-v8.1.html">Original v8.1 player</a> · <a href="v8.html">v8 audio test</a>
  </footer>
  <audio id="player" preload="metadata"></audio>
+ <audio id="audio2Player" preload="metadata" playsinline hidden></audio>
 </main>
 <script src="tracks.js"></script>
 <script src="accounting.js"></script>
@@ -95,6 +108,7 @@
 <script src="v2-core.js"></script>
 <script src="unified-content.js"></script>
 <script src="v2-app.js"></script>
+<script src="v2-audio-2.js"></script>
 <script src="sync-config.js"></script>
 <script src="v2-sync-core.js"></script>
 <script type="module" src="v2-sync.js"></script>
