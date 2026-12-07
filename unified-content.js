@@ -224,7 +224,7 @@ window.LYNN_UNIFIED_LESSONS = [
     "tags": [
       "Daily expression"
     ],
-    "trackAudio": "audio/imported/faith-in-ordinary-life-01.mp3",
+    "trackAudio": "audio/imported/faith-in-ordinary-life-reading.mp3",
     "meta": "Lynn English · original daily reading",
     "sentences": [
       {
