@@ -13,6 +13,7 @@
 - [ ] Changing view or category does not clear the active category queue.
 - [ ] Missing MP3 files are visibly reported; category playback does not silently use SpeechSynthesis.
 - [ ] MP3 load errors are visible and do not silently switch to device speech.
+- [ ] Listen to the two initial Bible MP3s and decide whether the synthetic eSpeak voice is acceptable or should be replaced before release.
 
 ## iPhone Safari — real-device checks still required
 
