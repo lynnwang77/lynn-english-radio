@@ -13,29 +13,32 @@
 - [ ] Changing view or category does not clear the active category queue.
 - [ ] Missing MP3 files are visibly reported; category playback does not silently use SpeechSynthesis.
 - [ ] MP3 load errors are visible and do not silently switch to device speech.
-- [ ] Listen to the two initial Bible MP3s and decide whether the synthetic eSpeak voice is acceptable or should be replaced before release.
+- [x] User listened to the initial Bible MP3s and reported that the eSpeak voice sounds machine-like. Replace it with a more natural voice before release.
 
-## iPhone Safari — real-device checks still required
+## iPhone Safari — physical-device checks
 
-Test on the actual iPhone in Safari, first with the built-in speaker and then with headphones:
+User-confirmed tests on the Bible category:
 
-1. Start Play Category in Life, Work, and Bible.
-2. Lock the screen immediately after playback begins.
-3. Confirm audio continues through the current MP3.
-4. Confirm the next course or sentence begins after the current MP3 ends.
-5. Confirm Control Center shows the current course/sentence metadata.
-6. Use Control Center and headphone controls to Pause and Resume.
-7. Test Previous, Next, and Stop from the page.
-8. Start Loop Category and confirm it returns to the first item after the last.
-9. Repeat with the built-in speaker and headphones; record any difference.
-10. Repeat with a lesson that has no MP3 and confirm the visible missing-audio warning.
+- [x] Start Category Radio and lock the iPhone while audio is playing.
+- [x] Audio continues through the current MP3 after the screen is locked.
+- [x] The next item automatically begins when the current MP3 ends, while the phone remains locked.
+
+Still pending on the physical iPhone:
+
+- [ ] Repeat lock-screen playback and auto-advance in Life and Work.
+- [ ] Confirm Control Center shows the current course/sentence metadata.
+- [ ] Use Control Center and headphone controls to Pause and Resume.
+- [ ] Test Previous, Next, and Stop from the page.
+- [ ] Start Loop Category and confirm it returns to the first item after the last.
+- [ ] Compare built-in speaker and headphones; record any difference.
+- [ ] Test a lesson with no MP3 and confirm the visible missing-audio warning.
 
 ## Known limitation
 
-The category player uses one native audio element and updates its source at item boundaries. Media Session and Audio Session support are requested where the browser exposes them, but iOS Safari may still restrict JavaScript-driven transitions after locking. These transitions, Control Center behavior, built-in speaker output, and headphone behavior remain **unverified until tested on a physical iPhone**. No claim is made that browser limitations have been bypassed.
+Lock-screen continuation and automatic next-item playback have been confirmed by the user on a physical iPhone for the Bible category. This does not yet verify Life/Work categories, Control Center or headphone remote controls, loop behavior, missing-audio handling on-device, or speaker-versus-headphone differences. The category player uses one native audio element and updates its source at item boundaries; no claim is made that all iOS Safari limitations have been bypassed.
 
 ## Safety / release
 
-- This branch must remain separate from \`main\`.
-- Do not merge or publish the production site until the user has completed the iPhone checks and explicitly approved release.
+- This branch must remain separate from `main`.
+- Do not merge or publish the production site until the remaining acceptance checks are complete and the user explicitly approves release.
 - No Firebase rules, sync schema, or user learning records are changed by Audio 2.0.
