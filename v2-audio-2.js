@@ -160,6 +160,7 @@
     if (legacyStop && typeof legacyStop.onclick === "function") legacyStop.onclick();
     else if (legacyStop && typeof legacyStop.click === "function") legacyStop.click();
     stop(false);
+    bindMediaSessionHandlers();
     channel = selectedChannel();
     const result = buildQueue(channel);
     if (!result.items.length) {
@@ -222,7 +223,8 @@
     if (["play-track","loop-track","play-list","loop-list","play-one","loop-one","read","listen-word"].includes(button.dataset.action)) stop(false);
   }, true);
 
-  if (navigator.mediaSession) {
+  function bindMediaSessionHandlers() {
+    if (!navigator.mediaSession) return;
     const handlers = {
       play:resume, pause:() => { if (active) player.pause(); },
       stop:() => stop(true), previoustrack:previous, nexttrack:next
@@ -231,6 +233,7 @@
       try { navigator.mediaSession.setActionHandler(action, handler); } catch (_) {}
     }
   }
+  bindMediaSessionHandlers();
   window.LynnAudio2 = {
     buildQueue, startCategory, stop, pause:() => player.pause(), resume, next, previous,
     getState:() => ({channel, queue:queue.slice(), index, loop, active})
