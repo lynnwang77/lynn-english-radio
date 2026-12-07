@@ -55,3 +55,10 @@ input[type=file]{display:none}button:focus-visible,input:focus-visible,select:fo
 #syncPanel pre{white-space:pre-wrap;overflow-wrap:anywhere}
 #syncMigration label{display:block;margin:10px 0}
 #syncPanel [hidden]{display:none!important}
+
+
+/* Audio 2.0 persistent category player */
+.audio2-panel{padding:14px 16px}
+.audio2-panel .controls{margin-top:10px}
+.audio2-panel .status{margin-bottom:0;line-height:1.5}
+.audio2-panel button:disabled{opacity:.45;cursor:not-allowed}

@@ -224,12 +224,14 @@ window.LYNN_UNIFIED_LESSONS = [
     "tags": [
       "Daily expression"
     ],
+    "trackAudio": "audio/imported/faith-in-ordinary-life-reading.mp3",
     "meta": "Lynn English · original daily reading",
     "sentences": [
       {
         "id": "s1",
         "en": "Faith is becoming part of my ordinary life.",
-        "zh": "信仰正在成为我日常生活的一部分。"
+        "zh": "信仰正在成为我日常生活的一部分。",
+        "audio": "audio/imported/faith-in-ordinary-life-01.mp3"
       }
     ],
     "reading": "Faith does not only live in extraordinary moments. It can enter breakfast, work, silence, friendship, and the way we meet an uncertain day."
@@ -277,12 +279,14 @@ window.LYNN_UNIFIED_LESSONS = [
     "tags": [
       "教会"
     ],
+    "trackAudio": "audio/imported/at-church-01.mp3",
     "meta": "Lynn English · original scene",
     "sentences": [
       {
         "id": "s1",
         "en": "I'm learning to let faith enter ordinary life.",
-        "zh": "我在学着让信仰融入平常的生活。"
+        "zh": "我在学着让信仰融入平常的生活。",
+        "audio": "audio/imported/at-church-01.mp3"
       }
     ]
   },
