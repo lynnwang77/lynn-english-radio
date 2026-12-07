@@ -157,3 +157,16 @@ test("stop button clears the category queue and system metadata", () => {
   assert.equal(mediaSession.metadata,null);
   assert.equal(mediaSession.playbackState,"none");
 });
+
+test("category playback rebinds Control Center handlers after taking over from legacy playback", () => {
+  const handlers = {};
+  const mediaSession = {metadata:null,playbackState:"none",setActionHandler(name,fn){handlers[name]=fn;}};
+  const ui = boot({mediaSession});
+  const legacyPlay = () => {};
+  mediaSession.setActionHandler("play", legacyPlay);
+  ui.fire("audio2PlayCategory");
+  assert.notEqual(handlers.play, legacyPlay);
+  const first = ui.elements.audio2Player.src;
+  handlers.nexttrack();
+  assert.notEqual(ui.elements.audio2Player.src, first);
+});
