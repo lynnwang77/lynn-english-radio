@@ -132,9 +132,14 @@ test("MP3 load failure is visible and does not silently switch to speech", () =>
   const ui = boot();
   ui.fire("audio2PlayCategory");
   const player = ui.elements.audio2Player;
+  const failedSrc = player.src;
   player.onerror();
   assert.match(ui.elements.audio2NowPlaying.textContent,/MP3 could not load/);
   assert.equal(ui.window.LynnAudio2.getState().active, false);
+  assert.equal(ui.elements.audio2Next.disabled, false);
+  ui.window.LynnAudio2.next();
+  assert.notEqual(player.src, failedSrc);
+  assert.equal(ui.window.LynnAudio2.getState().active, true);
 });
 
 test("stop button clears the category queue and system metadata", () => {
