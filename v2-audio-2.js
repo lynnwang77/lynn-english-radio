@@ -156,7 +156,11 @@
     });
   }
   function startCategory(shouldLoop) {
-    stop(false); channel = selectedChannel();
+    const legacyStop = $("stopBtn");
+    if (legacyStop && typeof legacyStop.onclick === "function") legacyStop.onclick();
+    else if (legacyStop && typeof legacyStop.click === "function") legacyStop.click();
+    stop(false);
+    channel = selectedChannel();
     const result = buildQueue(channel);
     if (!result.items.length) {
       setNow(result.missing.length
