@@ -32,6 +32,8 @@ function boot({channel="work", imported=[], overrides={}, mediaSession=null, aud
   });
   for (const id of ["audio2Player","audio2PlayCategory","audio2LoopCategory","audio2Previous",
     "audio2Pause","audio2Next","audio2Stop","audio2NowPlaying","stopBtn","rate","content"]) element(id);
+  let legacyStopCount = 0;
+  element("stopBtn").onclick = () => { legacyStopCount++; };
   let activeChannel = channel;
   const document = {
     getElementById: element,
@@ -73,7 +75,8 @@ function boot({channel="work", imported=[], overrides={}, mediaSession=null, aud
   vm.createContext(context);
   vm.runInContext(read("v2-audio-2.js"), context, {filename:"v2-audio-2.js"});
   const fire = (id, type="click") => (elements[id].listeners[type] || []).forEach(fn => fn({target:elements[id]}));
-  return {window, navigator, elements, db, setChannel(value){activeChannel=value;}, fire};
+  return {window, navigator, elements, db, setChannel(value){activeChannel=value;}, fire,
+    legacyStopCount:() => legacyStopCount};
 }
 
 test("category queue keeps stable course order and excludes archived lessons", () => {
@@ -87,6 +90,7 @@ test("category queue keeps stable course order and excludes archived lessons", (
 test("category loop advances through courses and returns to the first course", () => {
   const ui = boot();
   ui.fire("audio2LoopCategory");
+  assert.equal(ui.legacyStopCount(), 1);
   const player = ui.elements.audio2Player;
   const first = player.src;
   player.onended();
